@@ -1,0 +1,157 @@
+실험 시작 | random_state = 42 | 원본 데이터: /mnt/data/titanic_feature_engineering/data/titanic.csv
+데이터 shape: (891, 12)
+타깃 비율:
+ Survived
+0    61.62
+1    38.38
+Name: proportion, dtype: float64
+컬럼 설명:
+             컬럼                         설명
+0   PassengerId            승객 고유번호 (학습 제외)
+1      Survived    생존 여부 (타깃: 0 사망 / 1 생존)
+2        Pclass  객실 등급 (1/2/3등급; 범주형으로 처리)
+3          Name      승객 이름 (Title 파생에만 사용)
+4           Sex                         성별
+5           Age                     나이 (세)
+6         SibSp              동승 형제자매·배우자 수
+7         Parch                 동승 부모·자녀 수
+8        Ticket             승선권 번호 (학습 제외)
+9          Fare                         운임
+10        Cabin   객실 번호 (HasCabin 파생에만 사용)
+11     Embarked                승선항 (C/Q/S)
+기초 행 5개:
+   PassengerId  Survived  Pclass  ...     Fare Cabin  Embarked
+0            1         0       3  ...   7.2500   NaN         S
+1            2         1       1  ...  71.2833   C85         C
+2            3         1       3  ...   7.9250   NaN         S
+3            4         1       1  ...  53.1000  C123         S
+4            5         0       3  ...   8.0500   NaN         S
+
+[5 rows x 12 columns]
+결측치 분석:
+             결측 개수  결측률(%)
+Cabin          687   77.10
+Age            177   19.87
+Embarked         2    0.22
+PassengerId      0    0.00
+Name             0    0.00
+Pclass           0    0.00
+Survived         0    0.00
+Sex              0    0.00
+Parch            0    0.00
+SibSp            0    0.00
+Fare             0    0.00
+Ticket           0    0.00
+IQR 기준 이상치 탐색:
+       outliers_iqr  rate_pct   min      max
+Age            11.0      1.54  0.42   80.000
+Fare          116.0     13.02  0.00  512.329
+SibSp          46.0      5.16  0.00    8.000
+Parch         213.0     23.91  0.00    6.000
+학습 데이터: (712, 11) 최종 테스트 데이터: (179, 11)
+파생 변수 예시:
+     Age  SibSp  Parch      Fare  ...  Pclass   Sex  Embarked  Title
+692  NaN      0      0   56.4958  ...       3  male         S     Mr
+481  NaN      0      0    0.0000  ...       2  male         S     Mr
+527  NaN      0      0  221.7792  ...       1  male         S     Mr
+
+[3 rows x 12 columns]
+Exp-1         LogisticRegression   CV F1=0.7694
+Exp-1         RandomForest         CV F1=0.7709
+Exp-2         LogisticRegression   CV F1=0.7272
+Exp-2         RandomForest         CV F1=0.7536
+Exp-3         LogisticRegression   CV F1=0.7325
+Exp-3         RandomForest         CV F1=0.7045
+A-NoDerived   LogisticRegression   CV F1=0.7301
+A-NoDerived   RandomForest         CV F1=0.7401
+A-Ordinal     LogisticRegression   CV F1=0.7304
+A-Ordinal     RandomForest         CV F1=0.7713
+A-MinMax      LogisticRegression   CV F1=0.7815
+A-MinMax      RandomForest         CV F1=0.7717
+A-Robust      LogisticRegression   CV F1=0.7722
+A-Robust      RandomForest         CV F1=0.7709
+A-Select8     LogisticRegression   CV F1=0.7325
+A-Select8     RandomForest         CV F1=0.7045
+A-Median      LogisticRegression   CV F1=0.7694
+A-Median      RandomForest         CV F1=0.7716
+A-MostFreq    LogisticRegression   CV F1=0.7761
+A-MostFreq    RandomForest         CV F1=0.7570
+총 비교: 21 모델-전략 조합
+     experiment                 model  ...  cv_roc_auc  train_cv_gap
+0          Base  HistGradientBoosting  ...      0.7817        0.2640
+1         Exp-1    LogisticRegression  ...      0.8712        0.0128
+2         Exp-1          RandomForest  ...      0.8866        0.1126
+3         Exp-2    LogisticRegression  ...      0.8510        0.0073
+4         Exp-2          RandomForest  ...      0.8731        0.1287
+5         Exp-3    LogisticRegression  ...      0.8549        0.0028
+6         Exp-3          RandomForest  ...      0.8613        0.0159
+7   A-NoDerived    LogisticRegression  ...      0.8536        0.0037
+8   A-NoDerived          RandomForest  ...      0.8696        0.1413
+9     A-Ordinal    LogisticRegression  ...      0.8581        0.0162
+10    A-Ordinal          RandomForest  ...      0.8873        0.1206
+11     A-MinMax    LogisticRegression  ...      0.8722        0.0033
+12     A-MinMax          RandomForest  ...      0.8866        0.1119
+13     A-Robust    LogisticRegression  ...      0.8710        0.0094
+14     A-Robust          RandomForest  ...      0.8870        0.1126
+15    A-Select8    LogisticRegression  ...      0.8561        0.0039
+16    A-Select8          RandomForest  ...      0.8613        0.0159
+17     A-Median    LogisticRegression  ...      0.8709        0.0128
+18     A-Median          RandomForest  ...      0.8874        0.1129
+19   A-MostFreq    LogisticRegression  ...      0.8704        0.0061
+20   A-MostFreq          RandomForest  ...      0.8862        0.1309
+
+[21 rows x 8 columns]
+선정된 상위 8개 변수(Exp-1 기준 SelectKBest):
+['HasCabin', 'Pclass_1', 'Pclass_3', 'Sex_female', 'Sex_male', 'Title_Miss', 'Title_Mr', 'Title_Mrs']
+학습 CV에서 선정된 전략: A-MinMax + LogisticRegression
+튜닝 최적 파라미터: {'model__C': 1.0}
+GridSearchCV Best CV F1: 0.7815
+최종 홀드아웃 테스트 성능: {'accuracy': 0.8156, 'precision': 0.7903, 'recall': 0.7101, 'f1': 0.7481, 'roc_auc': 0.8733}
+다수 클래스 단순 예측 정확도: 0.6145
+최종 모델 원본 변수 순열 중요도:
+          원본 특성     중요도    표준편차
+3           Sex  0.1736  0.0537
+2          Name  0.1209  0.0269
+1        Pclass  0.0179  0.0163
+4           Age  0.0103  0.0185
+8          Fare  0.0094  0.0038
+5         SibSp  0.0088  0.0110
+9         Cabin  0.0019  0.0179
+0   PassengerId  0.0000  0.0000
+7        Ticket  0.0000  0.0000
+10     Embarked -0.0038  0.0109
+6         Parch -0.0223  0.0099
+산출물 폴더: /mnt/data/titanic_feature_engineering/outputs
+산출물: 01_missingness.png, 02_histogram.png, 03_boxplot.png, 04_heatmap.png, 05_countplot.png, 06_feature_selection.png, 07_experiments.png, 08_final_model.png, 09_importance.png, experiment_comparison.csv, metrics.json, permutation_importance.csv, run_log.txt
+연구 설계 주의: Titanic 전체 891개 공개 정답 행에서 80:20 홀드아웃 및 CV 사용. Kaggle 공식 test.csv는 정답이 없으므로 성능 평가에 사용하지 않았음.
+SHAP 분석 완료: outputs/10_shap_beeswarm.png
+
+### 결측치 비율
+<IPython.core.display.Image object>
+
+### 히스토그램
+<IPython.core.display.Image object>
+
+### 박스플롯
+<IPython.core.display.Image object>
+
+### 상관계수 히트맵
+<IPython.core.display.Image object>
+
+### 타깃 분포와 성별 생존율
+<IPython.core.display.Image object>
+
+### 변수 선택 전후 비교
+<IPython.core.display.Image object>
+
+### 전처리 조합 비교
+<IPython.core.display.Image object>
+
+### 혼동행렬과 ROC
+<IPython.core.display.Image object>
+
+### 변수 중요도
+<IPython.core.display.Image object>
+
+### SHAP
+<IPython.core.display.Image object>
