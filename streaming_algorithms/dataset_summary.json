@@ -1,0 +1,79 @@
+{
+  "records": 1000209,
+  "unique_user_movie_pairs": 1000209,
+  "users": 6040,
+  "movies": 3706,
+  "rating_distribution": [
+    {
+      "rating": 1,
+      "count": 56174,
+      "percentage": 5.616226208722376
+    },
+    {
+      "rating": 2,
+      "count": 107557,
+      "percentage": 10.75345252842156
+    },
+    {
+      "rating": 3,
+      "count": 261197,
+      "percentage": 26.11424212339621
+    },
+    {
+      "rating": 4,
+      "count": 348971,
+      "percentage": 34.889808030121706
+    },
+    {
+      "rating": 5,
+      "count": 226310,
+      "percentage": 22.62627110933815
+    }
+  ],
+  "min_timestamp": 956703932,
+  "max_timestamp": 1046454590,
+  "ground_truth_pair_set_estimated_bytes": 145578056,
+  "ground_truth_movie_counter_estimated_bytes": 355096,
+  "top_movies": [
+    {
+      "movie_id": 2858,
+      "title": "American Beauty (1999)",
+      "rating_count": 3428
+    },
+    {
+      "movie_id": 260,
+      "title": "Star Wars: Episode IV - A New Hope (1977)",
+      "rating_count": 2991
+    },
+    {
+      "movie_id": 1196,
+      "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "rating_count": 2990
+    },
+    {
+      "movie_id": 1210,
+      "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+      "rating_count": 2883
+    },
+    {
+      "movie_id": 480,
+      "title": "Jurassic Park (1993)",
+      "rating_count": 2672
+    },
+    {
+      "movie_id": 2028,
+      "title": "Saving Private Ryan (1998)",
+      "rating_count": 2653
+    },
+    {
+      "movie_id": 589,
+      "title": "Terminator 2: Judgment Day (1991)",
+      "rating_count": 2649
+    },
+    {
+      "movie_id": 2571,
+      "title": "Matrix, The (1999)",
+      "rating_count": 2590
+    }
+  ]
+}
